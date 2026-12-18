@@ -16,6 +16,9 @@
     header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
     nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;letter-spacing:.08em}.brand img{height:30px;width:auto}
     .navlinks{display:flex;align-items:center;gap:18px;font-size:13px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:7px;background:var(--gold);color:#07090f;font-weight:700}.btn:hover{color:#07090f;background:var(--gold2)}
+    .help-nav{min-width:0}.brand{white-space:nowrap;flex-shrink:0}.brand span{white-space:nowrap}.help-launch{white-space:nowrap;flex:0 0 auto;gap:7px;line-height:1.2}
+    @media(max-width:760px){.help-nav{height:auto;min-height:64px;gap:12px}.help-launch{font-size:14px;padding:10px 12px;max-width:none;width:auto}.brand{font-size:15px;letter-spacing:.06em}.brand img{height:28px}}
+    @media(max-width:380px){.help-launch{font-size:12px;padding:9px 10px}.brand{font-size:13px;gap:7px}.brand img{height:25px}}
     .hero{padding:62px 0 34px}.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.045em;line-height:1.04;margin:14px 0}.hero p{max-width:720px;color:var(--muted);font-size:17px;line-height:1.65;margin:0}
     .searchbox{margin:28px 0 22px;display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px}.searchbox span{color:var(--gold);font-size:20px}.searchbox input{width:100%;padding:16px 0;border:0;outline:0;background:transparent;color:var(--text);font:inherit}
     .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:10px 0 70px}.sidebar{position:sticky;top:88px;align-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}.sidebar b{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:4px 8px 12px}.sidebar a{display:block;padding:9px 10px;border-radius:7px;color:var(--muted);font-size:13px}.sidebar a:hover{background:#182030;color:var(--gold2)}
@@ -27,10 +30,10 @@
   </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="brand" href="/"><img src="https://black-dex.online/logo-secondary.webp" alt="Black DEX"> BLACK DEX</a>
+<header><div class="wrap"><nav class="help-nav">
+  <a class="brand" href="/"><img src="https://black-dex.online/logo-secondary.webp" alt="Black DEX"><span>BLACK DEX</span></a>
   <div class="navlinks"><a href="/">Main website</a><a href="https://black-dex.online">Open exchange</a></div>
-  <a class="btn" href="https://black-dex.online">Launch Exchange ↗</a>
+  <a class="btn help-launch" href="https://black-dex.online">Launch Exchange <span aria-hidden="true">↗</span></a>
 </nav></div></header>
 <main class="wrap">
   <section class="hero">
