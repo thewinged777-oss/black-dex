@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07090f">
+  <title>Black DEX Help Center | Trading Guide & FAQ</title>
+  <meta name="description" content="Learn how to use Black DEX: connect your wallet, fund your account, place orders, understand trading terms, manage margin and troubleshoot common issues.">
+  <link rel="canonical" href="https://main.black-dex.online/help/">
+  <link rel="icon" type="image/webp" href="https://black-dex.online/logo-secondary.webp">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07090f;--bg2:#0c1018;--panel:#121826;--line:#2a3344;--gold:#d4af37;--gold2:#f0d78c;--text:#eaecef;--muted:#9aa4b2;--up:#0ecb81;--red:#f6465d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif}
+    a{color:var(--gold2);text-decoration:none}a:hover{color:#fff}.wrap{width:min(1120px,92vw);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;letter-spacing:.08em}.brand img{height:30px;width:auto}
+    .navlinks{display:flex;align-items:center;gap:18px;font-size:13px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:7px;background:var(--gold);color:#07090f;font-weight:700}.btn:hover{color:#07090f;background:var(--gold2)}
+    .hero{padding:62px 0 34px}.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.045em;line-height:1.04;margin:14px 0}.hero p{max-width:720px;color:var(--muted);font-size:17px;line-height:1.65;margin:0}
+    .searchbox{margin:28px 0 22px;display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px}.searchbox span{color:var(--gold);font-size:20px}.searchbox input{width:100%;padding:16px 0;border:0;outline:0;background:transparent;color:var(--text);font:inherit}
+    .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:10px 0 70px}.sidebar{position:sticky;top:88px;align-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}.sidebar b{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:4px 8px 12px}.sidebar a{display:block;padding:9px 10px;border-radius:7px;color:var(--muted);font-size:13px}.sidebar a:hover{background:#182030;color:var(--gold2)}
+    .section{margin:0 0 34px;scroll-margin-top:88px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}.section h2{font-size:24px;letter-spacing:-.025em;margin:0 0 5px}.section-intro{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+    .faq{border:1px solid var(--line);border-radius:9px;background:var(--panel);margin:9px 0;overflow:hidden}.faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:14px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";font-size:20px;color:var(--gold);font-weight:400}.faq[open] summary:after{content:"−"}.answer{padding:0 18px 17px;color:var(--muted);font-size:14px;line-height:1.7}.answer p{margin:0 0 10px}.answer p:last-child{margin-bottom:0}.answer ul,.answer ol{padding-left:20px;margin:8px 0}.answer li{margin:5px 0}.term{color:var(--gold2);font-weight:600}.callout{border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.07);border-radius:9px;padding:15px 17px;color:#c9c3ae;font-size:13px;line-height:1.65;margin:14px 0}.callout strong{color:var(--gold2)}.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.order{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:14px}.order b{display:block;color:var(--gold2);font-size:14px;margin-bottom:6px}.order p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .empty{display:none;padding:22px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);text-align:center}.no-results .empty{display:block}.no-results .section{display:none}
+    footer{border-top:1px solid var(--line);padding:26px 0 36px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:760px){.layout{grid-template-columns:1fr;gap:18px}.sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.sidebar b{width:100%;margin:4px 8px}.sidebar a{padding:8px}.navlinks{display:none}.hero{padding-top:42px}.order-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="/"><img src="https://black-dex.online/logo-secondary.webp" alt="Black DEX"> BLACK DEX</a>
+  <div class="navlinks"><a href="/">Main website</a><a href="https://black-dex.online">Open exchange</a></div>
+  <a class="btn" href="https://black-dex.online">Launch Exchange ↗</a>
+</nav></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Black DEX · Help Center</div>
+    <h1>Trade with clarity.</h1>
+    <p>Guides to the trading interface, order types, market data and risk controls. Search the guide or jump to a topic below.</p>
+    <label class="searchbox"><span>⌕</span><input id="helpSearch" type="search" placeholder="Search orders, margin, funding, liquidation…" aria-label="Search help articles"></label>
+    <div class="eyebrow">A practical guide to the Black DEX terminal</div>
+  </section>
+  <div class="layout" id="helpContent">
+    <aside class="sidebar"><b>Browse topics</b>
+      <a href="#getting-started">Getting started</a><a href="#order-types">Order types</a><a href="#order-controls">Order controls</a><a href="#market-data">Market data</a><a href="#margin">Margin & leverage</a><a href="#positions">Positions & PnL</a><a href="#fees-funding">Fees & funding</a><a href="#troubleshooting">Troubleshooting</a><a href="#safety">Security & risk</a>
+    </aside>
+    <div class="content">
+      <div class="section" id="getting-started">
+        <div class="section-head"><div><h2>Getting started</h2><p class="section-intro">Connect your wallet and prepare your trading account.</p></div></div>
+        <details class="faq"><summary>How do I start using Black DEX?</summary><div class="answer"><ol><li>Open the official exchange at <a href="https://black-dex.online">black-dex.online</a>.</li><li>Select <span class="term">Connect</span> and choose a supported wallet or sign-in method shown in the interface.</li><li>Approve the connection request in your wallet. Read the domain and request before signing.</li><li>Choose a market, review its contract and risk settings, and fund your trading account if required.</li></ol><p>Wallet options and available networks may change. Follow the options currently displayed by the exchange.</p></div></details>
+        <details class="faq"><summary>How do I deposit collateral?</summary><div class="answer"><p>Open the account or portfolio area and use the deposit flow presented by the exchange. Select the asset and network, verify the destination and network carefully, enter the amount, and confirm the transaction in your wallet.</p><p>Only deposit supported assets on supported networks. A transfer on the wrong network or to an incorrect address may be unrecoverable. Allow time for blockchain confirmation and account crediting.</p></div></details>
+        <details class="faq"><summary>Where can I see my available balance?</summary><div class="answer"><p>Check the account summary and portfolio/assets area. The trading interface may distinguish wallet balance, total account value, available collateral, and funds currently reserved for open orders or positions. These values are not interchangeable.</p></div></details>
+        <details class="faq"><summary>How do I choose a market?</summary><div class="answer"><p>Use the market selector or Markets page. A symbol such as <span class="term">ETH-USDC Perp</span> identifies the underlying market and settlement/collateral quote asset. Confirm the exact market, contract specifications, tick size, and leverage limits before submitting an order.</p></div></details>
+      </div>
+      <div class="section" id="order-types">
+        <div class="section-head"><div><h2>Order types</h2><p class="section-intro">Choose how and when your order should execute.</p></div></div>
+        <div class="order-grid">
+          <article class="order"><b>Market</b><p>Submits an order to execute against available liquidity at the best prices currently available. The final average fill price can differ from the price last displayed, especially in fast or thin markets.</p></article>
+          <article class="order"><b>Limit</b><p>Sets the worst price you are willing to accept. A buy limit can execute at its limit price or lower; a sell limit can execute at its limit price or higher. Execution is not guaranteed.</p></article>
+          <article class="order"><b>Post Only</b><p>Requires the limit order to add liquidity to the order book. If it would immediately match as a taker, the system rejects or cancels it rather than allowing an immediate taker execution.</p></article>
+          <article class="order"><b>IOC — Immediate or Cancel</b><p>Executes whatever quantity can be filled immediately; any unfilled remainder is cancelled. Partial execution is possible.</p></article>
+          <article class="order"><b>FOK — Fill or Kill</b><p>Requires the entire order quantity to be filled immediately. If the full quantity cannot be filled, the order is cancelled.</p></article>
+          <article class="order"><b>Trigger / Conditional</b><p>Activates an order after a selected trigger condition is reached. The trigger price is not necessarily the eventual execution price; the resulting order can still experience slippage or fail to fill.</p></article>
+          <article class="order"><b>Take Profit (TP)</b><p>A conditional exit intended to close or reduce a position after a favorable price target is reached. Check the trigger reference and execution type shown in the ticket.</p></article>
+          <article class="order"><b>Stop Loss (SL)</b><p>A conditional exit intended to limit further losses after a stop condition is reached. A stop does not guarantee a particular exit price, especially during gaps or volatility.</p></article>
+        </div>
+        <div class="callout"><strong>Important:</strong> Order availability and exact behavior depend on the live order ticket and venue configuration. Always review the confirmation details before placing an order.</div>
+      </div>
+      <div class="section" id="order-controls">
+        <div class="section-head"><div><h2>Order controls</h2><p class="section-intro">Settings that change how an order interacts with your position.</p></div></div>
+        <details class="faq"><summary>What does Reduce Only mean?</summary><div class="answer"><p>A Reduce Only order is intended only to decrease an existing position, not open or increase exposure in the opposite direction. If the order would increase exposure or exceed the position remaining, the system may reject or adjust it.</p></div></details>
+        <details class="faq"><summary>What is a time-in-force setting?</summary><div class="answer"><p>Time in force defines how long an order remains active and what happens to any unfilled quantity. Common instructions include GTC (Good Till Cancelled), IOC (Immediate or Cancel), and FOK (Fill or Kill). The available choices depend on the order type.</p></div></details>
+        <details class="faq"><summary>What is a partial fill?</summary><div class="answer"><p>A partial fill occurs when only part of your order quantity executes. The remaining quantity may stay open, be cancelled, or be handled according to the selected time-in-force instruction.</p></div></details>
+        <details class="faq"><summary>Why is my limit order not filling?</summary><div class="answer"><p>Your limit price may not be marketable, there may not be enough liquidity at your price, or the order may be behind other orders at the same price. A limit order controls price, not execution certainty.</p></div></details>
+      </div>
+      <div class="section" id="market-data">
+        <div class="section-head"><div><h2>Market data & trading terms</h2><p class="section-intro">Understand the numbers shown around the chart and order book.</p></div></div>
+        <details class="faq"><summary>Bid, Ask and Spread</summary><div class="answer"><p><span class="term">Bid</span> is the highest displayed buy price. <span class="term">Ask</span> is the lowest displayed sell price. The <span class="term">Spread</span> is the difference between the best ask and best bid. A wider spread generally means a higher immediate trading cost.</p></div></details>
+        <details class="faq"><summary>Last Price, Mark Price and Index Price</summary><div class="answer"><p><span class="term">Last Price</span> is the price of the most recent trade. <span class="term">Index Price</span> is a reference price derived from underlying spot markets. <span class="term">Mark Price</span> is a reference valuation used by the venue for risk calculations such as unrealized PnL and liquidation. The mark price can differ from the last traded price.</p></div></details>
+        <details class="faq"><summary>What is the Funding Rate?</summary><div class="answer"><p>Funding is a periodic payment mechanism used by perpetual futures to help keep the contract price aligned with its underlying reference market. Depending on the rate and your position direction, longs may pay shorts or shorts may pay longs. The rate can change; it is not guaranteed income.</p></div></details>
+        <details class="faq"><summary>What is Open Interest?</summary><div class="answer"><p>Open Interest is the total outstanding open contract exposure in a market. It is different from trading volume, which measures contracts traded over a period. Interpret it alongside price, liquidity and funding rather than as a directional signal by itself.</p></div></details>
+        <details class="faq"><summary>What are order book depth and liquidity?</summary><div class="answer"><p>The order book displays resting bids and asks. Depth describes the quantity available at different price levels. Liquidity affects how much can be traded before the execution price moves; low depth can increase slippage.</p></div></details>
+        <details class="faq"><summary>What do 24h Volume and 24h Change mean?</summary><div class="answer"><p>24h Volume summarizes trading activity over the displayed 24-hour window. 24h Change shows the price movement over that window relative to its starting reference. Check the interface's units and reference price.</p></div></details>
+      </div>
+      <div class="section" id="margin">
+        <div class="section-head"><div><h2>Margin & leverage</h2><p class="section-intro">Understand collateral requirements before increasing exposure.</p></div></div>
+        <details class="faq"><summary>What is leverage?</summary><div class="answer"><p>Leverage lets a trader control a larger notional position relative to the margin allocated. It magnifies gains and losses. A small adverse price move can consume a large portion of margin and may lead to liquidation. Maximum leverage is market- and risk-tier-dependent.</p></div></details>
+        <details class="faq"><summary>Initial Margin vs Maintenance Margin</summary><div class="answer"><p><span class="term">Initial Margin</span> is the collateral required to open or increase a position. <span class="term">Maintenance Margin</span> is the minimum margin requirement needed to keep a position open. If account equity falls below the applicable maintenance requirement, liquidation processes may begin.</p></div></details>
+        <details class="faq"><summary>Cross Margin vs Isolated Margin</summary><div class="answer"><p><span class="term">Cross Margin</span> uses eligible account collateral to support positions under the cross-margin rules; losses in one position can affect the margin available to others. <span class="term">Isolated Margin</span> confines the margin allocated to a specific position, subject to the venue's rules. Check which mode the market supports before trading.</p></div></details>
+        <details class="faq"><summary>What is the liquidation price?</summary><div class="answer"><p>The estimated price level at which the position may be liquidated under the venue's margin rules. It can change when position size, margin, fees, funding, other positions or account equity change. It is an estimate, not a guaranteed stop price.</p></div></details>
+      </div>
+      <div class="section" id="positions">
+        <div class="section-head"><div><h2>Positions & PnL</h2><p class="section-intro">Read your exposure and understand how profit and loss are displayed.</p></div></div>
+        <details class="faq"><summary>Unrealized PnL vs Realized PnL</summary><div class="answer"><p><span class="term">Unrealized PnL</span> is the current estimated profit or loss on an open position. It changes with the reference price and may exclude some costs depending on the display. <span class="term">Realized PnL</span> is profit or loss booked from closed or reduced quantity, with fees and funding reflected according to the venue's accounting.</p></div></details>
+        <details class="faq"><summary>Why does my PnL differ from the price change?</summary><div class="answer"><p>PnL depends on position direction, size, entry price, contract specification and the reference price used by the interface. Fees, funding, partial closes and currency conversion can also affect the final result.</p></div></details>
+        <details class="faq"><summary>How do I close a position?</summary><div class="answer"><p>Use the close action in the Positions panel or submit an opposite-side order sized to reduce the position. Where available, Reduce Only helps prevent an exit order from unintentionally opening reverse exposure. Confirm quantity and order type before submitting.</p></div></details>
+      </div>
+      <div class="section" id="fees-funding">
+        <div class="section-head"><div><h2>Fees & funding</h2><p class="section-intro">Understand the costs that can affect your trading result.</p></div></div>
+        <details class="faq"><summary>Maker fees vs Taker fees</summary><div class="answer"><p>A <span class="term">Maker</span> order adds liquidity to the order book, while a <span class="term">Taker</span> order removes existing liquidity by matching immediately. Fee rates depend on the venue's current fee schedule and account tier. Check the fee page or order confirmation for the rate that applies to you.</p></div></details>
+        <details class="faq"><summary>When is funding paid?</summary><div class="answer"><p>Funding is exchanged at the intervals specified by the market. The applicable rate, next funding time and payment direction should be checked in the live market details. Holding a position through a funding timestamp may result in a payment or receipt.</p></div></details>
+        <details class="faq"><summary>Can funding rates change?</summary><div class="answer"><p>Yes. Funding rates are market-driven and can change between intervals. A positive or negative rate can reverse. Do not treat a currently displayed rate as a fixed or risk-free yield.</p></div></details>
+      </div>
+      <div class="section" id="troubleshooting">
+        <div class="section-head"><div><h2>Troubleshooting</h2><p class="section-intro">Common issues when connecting, depositing or placing orders.</p></div></div>
+        <details class="faq"><summary>My wallet will not connect</summary><div class="answer"><ul><li>Confirm you are on the official domain: <a href="https://black-dex.online">black-dex.online</a>.</li><li>Check that your wallet is unlocked and the selected network is supported.</li><li>Refresh the page and reconnect. If using a wallet browser, check its connection permissions.</li><li>Never share your seed phrase or private key with anyone claiming to provide support.</li></ul></div></details>
+        <details class="faq"><summary>My deposit has not appeared</summary><div class="answer"><p>Check the transaction status in the relevant block explorer, confirm the asset and network, and allow for required confirmations and processing time. Verify the destination address and supported deposit route. If it remains unresolved, contact official support with the transaction hash and non-sensitive details only.</p></div></details>
+        <details class="faq"><summary>My order was rejected</summary><div class="answer"><p>Review the rejection message, available collateral, market status, price and quantity precision, minimum order size, leverage/risk limits, and any reduce-only or post-only conditions. Adjust only after understanding the reason.</p></div></details>
+        <details class="faq"><summary>The chart or prices are not updating</summary><div class="answer"><p>Check your connection, refresh the page, and verify whether the market is active. If the issue continues, try another browser or device. Do not submit orders based on stale or incomplete market data.</p></div></details>
+      </div>
+      <div class="section" id="safety">
+        <div class="section-head"><div><h2>Security & risk</h2><p class="section-intro">Protect your wallet and understand the risks of leveraged products.</p></div></div>
+        <details class="faq"><summary>Does Black DEX guarantee profits or protect against losses?</summary><div class="answer"><p>No. Perpetual futures are high-risk products. You can lose some or all of the collateral allocated to trading, and leveraged positions can be liquidated. Past performance and funding rates do not guarantee future results.</p></div></details>
+        <details class="faq"><summary>How do I avoid fake support accounts?</summary><div class="answer"><p>Use links from the official website and its verified social channels. Never send a seed phrase, private key, wallet backup, or remote-access code. Support staff should not need your secret recovery information.</p></div></details>
+        <details class="faq"><summary>What information should I provide when asking for help?</summary><div class="answer"><p>Share the market, approximate time, order or transaction ID, transaction hash where relevant, and a screenshot with personal details hidden. Never share private keys, seed phrases, passwords, authentication codes or other secrets.</p></div></details>
+        <div class="callout"><strong>Risk notice:</strong> This guide explains interface terminology and general order mechanics. It is not investment advice and does not replace the live venue rules, contract specifications or protocol documentation. Always verify the details shown in the exchange before trading.</div>
+      </div>
+      <div class="empty" id="noResults">No matching help articles. Try another keyword or browse the topics.</div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Black DEX · Help Center</span><span><a href="https://black-dex.online">Return to trading ↗</a> · <a href="/">Main website</a></span></div></footer>
+<script>
+  (function(){
+    const input=document.getElementById("helpSearch");
+    const content=document.getElementById("helpContent");
+    const sections=[...document.querySelectorAll(".section")];
+    input.addEventListener("input",function(){
+      const q=input.value.trim().toLowerCase();
+      let visible=0;
+      sections.forEach(section=>{
+        const items=[...section.querySelectorAll(".faq,.order")];
+        if(!q){section.style.display="";items.forEach(item=>item.style.display="");visible++;return;}
+        let matches=0;
+        items.forEach(item=>{
+          const match=item.textContent.toLowerCase().includes(q);
+          item.style.display=match?"":"none";
+          if(match)matches++;
+        });
+        const sectionMatch=section.querySelector("h2")?.textContent.toLowerCase().includes(q);
+        section.style.display=matches||sectionMatch?"":"none";
+        if(matches||sectionMatch)visible++;
+      });
+      content.classList.toggle("no-results",visible===0);
+    });
+  })();
+</script>
+</body>
+</html>
