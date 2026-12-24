@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black DEX Genesis · Operations</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="../genesis.css">
+<style>
+body{background:#07090f}.admin{max-width:1180px;margin:55px auto;padding:0 20px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:20px}.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}.admin-card{padding:20px;border:1px solid #2a3344;background:#0c1018;border-radius:8px}.admin-card span{display:block;color:#929baa;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.admin-card b{display:block;margin-top:12px;font:600 26px "IBM Plex Mono",monospace}.admin-panel{padding:22px;border:1px solid #2a3344;background:#0c1018;border-radius:8px;margin:15px 0}.admin-panel h2{font-size:18px}.admin-note{color:#e6b56a;font-size:12px;line-height:1.7}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table td,.admin-table th{padding:13px;border-bottom:1px solid #293142;text-align:left}.admin-table th{color:#929baa}.admin-status{display:inline-block;padding:6px 9px;border:1px solid #9a7d34;border-radius:4px;color:#f0d78c;font-size:10px}@media(max-width:760px){.admin-grid{grid-template-columns:1fr 1fr}.admin-head{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><main class="admin">
+<div class="admin-head"><div><div class="gx-kicker">BLACK DEX / GENESIS OPERATIONS</div><h1>Funding dashboard</h1></div><span class="admin-status">BACKEND NOT CONNECTED</span></div>
+<p class="admin-note">Protected admin interface shell. Do not expose this page publicly as an operational dashboard until Supabase Auth, server-side role checks, audit logging and the dedicated project are configured. This static shell contains no participant data.</p>
+<div class="admin-grid">
+<div class="admin-card"><span>Applications</span><b>—</b></div><div class="admin-card"><span>Approved applicants</span><b>—</b></div><div class="admin-card"><span>Verified contributions</span><b>—</b></div><div class="admin-card"><span>Escrow balance</span><b>—</b></div>
+</div>
+<section class="admin-panel"><h2>Application pipeline</h2><table class="admin-table"><thead><tr><th>Reference</th><th>Applicant</th><th>Jurisdiction</th><th>Indicative amount</th><th>Status</th></tr></thead><tbody><tr><td colspan="5">Connect the authenticated Genesis admin API to load records.</td></tr></tbody></table></section>
+<section class="admin-panel"><h2>On-chain reconciliation</h2><table class="admin-table"><thead><tr><th>Transaction</th><th>Asset</th><th>Amount</th><th>Confirmations</th><th>Status</th></tr></thead><tbody><tr><td colspan="5">No escrow contract deployed. No payment records are available.</td></tr></tbody></table></section>
+<section class="admin-panel"><h2>Funding conditions</h2><p>Display the approved target, deadline, agreement version, conditions hash, contract state and multisig release approval here. Funds must not be released from this dashboard; release must be an on-chain multisig transaction.</p></section>
+</main></body></html>
