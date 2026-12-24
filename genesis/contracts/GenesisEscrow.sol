@@ -220,7 +220,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
     }
 
     function closeRound() external onlyOwner {
-        require(state == RoundState.RELEASED || state == RoundState.REFUNDING, "Not final");
+        require(state == RoundState.RELEASED, "Only released rounds can close");
         state = RoundState.CLOSED;
         emit RoundClosed();
     }
