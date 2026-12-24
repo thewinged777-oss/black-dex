@@ -60,10 +60,8 @@ Deno.serve(async (req) => {
       .select("id").eq("application_id", app.id).eq("status", "signed").limit(1).maybeSingle();
     if (agreementError || !agreement) return json({ error: "Signed agreement not found" }, 403);
 
-    const logIndex = receipt.logs.findIndex((log) => log.topics[0] === match.topics[0] &&
-      log.address.toLowerCase() === escrow.toLowerCase() &&
-      log.topics.join(":") === match.topics.join(":") && log.data === match.data);
-    if (logIndex < 0) return json({ error: "Unable to identify event log" }, 400);
+    const logIndex = Number(match.logIndex);
+    if (!Number.isInteger(logIndex) || logIndex < 0) return json({ error: "Unable to identify event log" }, 400);
 
     const { error: insertError } = await supabase.schema("genesis").from("contributions").insert({
       application_id: app.id,
