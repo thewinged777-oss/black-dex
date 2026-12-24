@@ -39,6 +39,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
     uint256 public constant EUR_VALUE_SCALE = 1e18;
     uint256 public immutable minContributionEur;
     uint256 public immutable fundingTargetEur;
+    uint256 public immutable fundingCapEur;
     uint256 public immutable deadline;
     address public immutable eurUsdFeed; // USD per EUR
     uint32 public immutable eurUsdMaxAge;
@@ -81,6 +82,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
         uint32 eurUsdMaxAge_,
         uint256 minContributionEur_,
         uint256 fundingTargetEur_,
+        uint256 fundingCapEur_,
         uint256 deadline_,
         bytes32 conditionsHash_,
         string memory conditionsURI_
@@ -88,6 +90,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
         require(initialOwner != address(0) && treasury_ != address(0), "Zero address");
         require(eurUsdFeed_ != address(0), "Missing EUR/USD feed");
         require(minContributionEur_ > 0 && fundingTargetEur_ >= minContributionEur_, "Bad limits");
+        require(fundingCapEur_ >= fundingTargetEur_, "Cap below target");
         require(deadline_ > block.timestamp, "Bad deadline");
         require(conditionsHash_ != bytes32(0), "Missing conditions hash");
         treasury = treasury_;
@@ -95,6 +98,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
         eurUsdMaxAge = eurUsdMaxAge_;
         minContributionEur = minContributionEur_;
         fundingTargetEur = fundingTargetEur_;
+        fundingCapEur = fundingCapEur_;
         deadline = deadline_;
         fundingConditionsHash = conditionsHash_;
         fundingConditionsURI = conditionsURI_;
@@ -102,6 +106,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
     }
 
     function configureAsset(address asset, address feed, uint32 maxFeedAge, bool enabled) external onlyOwner {
+        require(state == RoundState.APPLICATIONS_ONLY, "Configuration locked");
         require(asset != address(0), "Use zero address for ETH");
         require(feed != address(0) && maxFeedAge > 0, "Invalid feed config");
         assetConfig[asset] = AssetConfig(enabled, feed, maxFeedAge);
@@ -113,6 +118,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
     }
 
     function configureEthFeed(address feed, uint32 maxFeedAge, bool enabled) external onlyOwner {
+        require(state == RoundState.APPLICATIONS_ONLY, "Configuration locked");
         require(feed != address(0) && maxFeedAge > 0, "Invalid feed config");
         assetConfig[address(0)] = AssetConfig(enabled, feed, maxFeedAge);
         emit AssetConfigured(address(0), feed, enabled);
@@ -139,6 +145,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
         require(amount > 0, "Zero amount");
         uint256 valueEur = _valueInEur(token, amount, cfg);
         require(valueEur >= minContributionEur, "Below EUR minimum");
+        require(totalAcceptedEur + valueEur <= fundingCapEur, "Funding cap reached");
         IERC20(token).safeTransferFrom(msg.sender, address(this), amount);
         contributed[msg.sender][token] += amount;
         participantValueEur[msg.sender] += valueEur;
@@ -152,6 +159,7 @@ contract GenesisEscrow is Ownable2Step, ReentrancyGuard {
         require(msg.value > 0, "Zero amount");
         uint256 valueEur = _valueInEur(address(0), msg.value, assetConfig[address(0)]);
         require(valueEur >= minContributionEur, "Below EUR minimum");
+        require(totalAcceptedEur + valueEur <= fundingCapEur, "Funding cap reached");
         contributed[msg.sender][address(0)] += msg.value;
         participantValueEur[msg.sender] += valueEur;
         totalAcceptedEur += valueEur;
