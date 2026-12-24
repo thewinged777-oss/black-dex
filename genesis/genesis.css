@@ -16,6 +16,14 @@
 .gx-line{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--gx-line);font-size:12px}
 .gx-line span{color:var(--gx-muted)}.gx-line b{text-align:right}
 .gx-panel-note{margin-top:16px;padding:14px;border:1px solid #d4af3730;background:#d4af370b;border-radius:6px;color:#aeb5c1;font-size:11px;line-height:1.65}
+
+.gx-treasury{margin-top:17px;padding:15px;border:1px solid #d4af3740;border-radius:7px;background:#080c13}
+.gx-treasury code{display:block;margin:10px 0;overflow-wrap:anywhere;color:var(--gx-gold2);font:500 11px "IBM Plex Mono",monospace}
+.gx-treasury .btn{min-height:34px;padding:7px 10px;font-size:10px}
+.gx-treasury p{margin:10px 0 0;line-height:1.6}
+.gx-wallet{margin-top:14px;padding-top:14px;border-top:1px solid var(--gx-line)}
+.gx-wallet .btn{width:100%;text-align:center}
+.gx-wallet p{margin:9px 0 0;line-height:1.6}
 .gx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:8px auto 30px;border:1px solid var(--gx-line);border-radius:9px;overflow:hidden;background:var(--gx-line)}
 .gx-stats>div{display:grid;gap:8px;padding:20px;background:#0c1018}
 .gx-stats span{color:var(--gx-muted);font-size:9px;letter-spacing:.12em;font-weight:700}
