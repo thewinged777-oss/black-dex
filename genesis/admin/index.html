@@ -2,17 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Black DEX Genesis · Operations</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="../genesis.css">
+<title>Black DEX Genesis · Operations</title>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="../genesis.css">
 <style>
-body{background:#07090f}.admin{max-width:1180px;margin:55px auto;padding:0 20px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:20px}.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}.admin-card{padding:20px;border:1px solid #2a3344;background:#0c1018;border-radius:8px}.admin-card span{display:block;color:#929baa;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.admin-card b{display:block;margin-top:12px;font:600 26px "IBM Plex Mono",monospace}.admin-panel{padding:22px;border:1px solid #2a3344;background:#0c1018;border-radius:8px;margin:15px 0}.admin-panel h2{font-size:18px}.admin-note{color:#e6b56a;font-size:12px;line-height:1.7}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table td,.admin-table th{padding:13px;border-bottom:1px solid #293142;text-align:left}.admin-table th{color:#929baa}.admin-status{display:inline-block;padding:6px 9px;border:1px solid #9a7d34;border-radius:4px;color:#f0d78c;font-size:10px}@media(max-width:760px){.admin-grid{grid-template-columns:1fr 1fr}.admin-head{align-items:flex-start;flex-direction:column}}
-</style></head>
+body{background:#07090f}.admin{max-width:1180px;margin:55px auto;padding:0 20px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:20px}.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}.admin-card{padding:20px;border:1px solid #2a3344;background:#0c1018;border-radius:8px}.admin-card span{display:block;color:#929baa;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.admin-card b{display:block;margin-top:12px;font:600 26px "IBM Plex Mono",monospace}.admin-panel{padding:22px;border:1px solid #2a3344;background:#0c1018;border-radius:8px;margin:15px 0;overflow:auto}.admin-panel h2{font-size:18px}.admin-note{color:#e6b56a;font-size:12px;line-height:1.7}.admin-table{width:100%;border-collapse:collapse;font-size:12px;min-width:720px}.admin-table td,.admin-table th{padding:13px;border-bottom:1px solid #293142;text-align:left}.admin-table th{color:#929baa}.admin-status{display:inline-block;padding:6px 9px;border:1px solid #9a7d34;border-radius:4px;color:#f0d78c;font-size:10px}.admin-login{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.admin-login input{min-width:260px;padding:12px;border:1px solid #354052;border-radius:5px;background:#0c1018;color:#fff}.admin-hidden{display:none}.admin-action{padding:10px 14px;border:1px solid #d4af37;background:#d4af37;color:#07090f;border-radius:5px;font-weight:700;cursor:pointer}.admin-muted{color:#929baa;font-size:12px}@media(max-width:760px){.admin-grid{grid-template-columns:1fr 1fr}.admin-head{align-items:flex-start;flex-direction:column}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+</head>
 <body><main class="admin">
-<div class="admin-head"><div><div class="gx-kicker">BLACK DEX / GENESIS OPERATIONS</div><h1>Funding dashboard</h1></div><span class="admin-status">BACKEND NOT CONNECTED</span></div>
-<p class="admin-note">Protected admin interface shell. Do not expose this page publicly as an operational dashboard until Supabase Auth, server-side role checks, audit logging and the dedicated project are configured. This static shell contains no participant data.</p>
-<div class="admin-grid">
-<div class="admin-card"><span>Applications</span><b>—</b></div><div class="admin-card"><span>Approved applicants</span><b>—</b></div><div class="admin-card"><span>Verified contributions</span><b>—</b></div><div class="admin-card"><span>Escrow balance</span><b>—</b></div>
+<div class="admin-head"><div><div class="gx-kicker">BLACK DEX / GENESIS OPERATIONS</div><h1>Funding dashboard</h1></div><span class="admin-status" id="admin-status">NOT CONNECTED</span></div>
+<p class="admin-note">Private operations interface. Access requires a Supabase user with the server-managed app_metadata.genesis_admin=true claim. Do not assign this claim from user-editable metadata.</p>
+<div id="login-panel" class="admin-panel">
+<h2>Administrator sign-in</h2><p class="admin-muted">Request a one-time sign-in link using an authorized admin email.</p>
+<div class="admin-login"><input id="admin-email" type="email" placeholder="Admin email address" autocomplete="email"><button class="admin-action" id="send-link">Send sign-in link</button><button class="admin-action" id="refresh-session">Refresh dashboard</button></div>
+<p id="login-message" class="admin-muted" role="status"></p>
 </div>
-<section class="admin-panel"><h2>Application pipeline</h2><table class="admin-table"><thead><tr><th>Reference</th><th>Applicant</th><th>Jurisdiction</th><th>Indicative amount</th><th>Status</th></tr></thead><tbody><tr><td colspan="5">Connect the authenticated Genesis admin API to load records.</td></tr></tbody></table></section>
-<section class="admin-panel"><h2>On-chain reconciliation</h2><table class="admin-table"><thead><tr><th>Transaction</th><th>Asset</th><th>Amount</th><th>Confirmations</th><th>Status</th></tr></thead><tbody><tr><td colspan="5">No escrow contract deployed. No payment records are available.</td></tr></tbody></table></section>
-<section class="admin-panel"><h2>Funding conditions</h2><p>Display the approved target, deadline, agreement version, conditions hash, contract state and multisig release approval here. Funds must not be released from this dashboard; release must be an on-chain multisig transaction.</p></section>
-</main></body></html>
+<section id="dashboard" class="admin-hidden">
+<div class="admin-grid">
+<div class="admin-card"><span>Applications</span><b id="m-apps">—</b></div><div class="admin-card"><span>Approved applicants</span><b id="m-approved">—</b></div><div class="admin-card"><span>Verified contributions</span><b id="m-count">—</b></div><div class="admin-card"><span>Reconciled raised EUR</span><b id="m-raised">—</b></div>
+</div>
+<section class="admin-panel"><h2>Round configuration</h2><div id="round-config" class="admin-muted">Loading…</div></section>
+<section class="admin-panel"><h2>Application pipeline</h2><table class="admin-table"><thead><tr><th>Reference</th><th>Applicant</th><th>Jurisdiction</th><th>Indicative amount</th><th>Interest</th><th>Status</th></tr></thead><tbody id="applications"><tr><td colspan="6">Loading…</td></tr></tbody></table></section>
+<section class="admin-panel"><h2>On-chain reconciliation</h2><table class="admin-table"><thead><tr><th>Transaction</th><th>Wallet</th><th>Asset</th><th>Amount</th><th>Confirmations</th><th>Status</th></tr></thead><tbody id="contributions"><tr><td colspan="6">Loading…</td></tr></tbody></table></section>
+</section>
+</main>
+<script>
+(function(){
+  const cfg={url:window.GENESIS_SUPABASE_URL||"",key:window.GENESIS_SUPABASE_ANON_KEY||"",api:window.GENESIS_ADMIN_API_URL||""};
+  const status=document.getElementById("admin-status"),message=document.getElementById("login-message");
+  const login=document.getElementById("login-panel"),dash=document.getElementById("dashboard");
+  if(!cfg.url||!cfg.key||!cfg.api){message.textContent="Configure GENESIS_SUPABASE_URL, GENESIS_SUPABASE_ANON_KEY and GENESIS_ADMIN_API_URL before use.";return;}
+  const supabase=window.supabase.createClient(cfg.url,cfg.key);
+  document.getElementById("send-link").addEventListener("click",async()=>{
+    const email=document.getElementById("admin-email").value.trim();
+    if(!email){message.textContent="Enter your authorized email.";return;}
+    const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});
+    message.textContent=error?error.message:"Sign-in link sent. Check your email.";
+  });
+  async function load(){
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session){status.textContent="SIGNED OUT";dash.classList.add("admin-hidden");return;}
+    status.textContent="AUTHENTICATED";
+    const response=await fetch(cfg.api,{headers:{Authorization:"Bearer "+session.access_token}});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Dashboard request failed");
+    login.classList.add("admin-hidden");dash.classList.remove("admin-hidden");
+    document.getElementById("m-apps").textContent=data.metrics.applications;
+    document.getElementById("m-approved").textContent=data.metrics.approved;
+    document.getElementById("m-count").textContent=data.metrics.verifiedContributions;
+    document.getElementById("m-raised").textContent="€"+Number(data.metrics.reconciledRaisedEur).toLocaleString("en",{maximumFractionDigits:2});
+    const c=data.config||{};
+    document.getElementById("round-config").textContent=[c.status||"not configured",c.network||"—","Target: "+(c.target_eur??"not set"),"Deadline: "+(c.deadline||"not set"),"Escrow: "+(c.escrow_address||"not deployed")].join(" · ");
+    document.getElementById("applications").innerHTML=(data.applications||[]).map(a=>"<tr><td>"+esc(a.reference)+"</td><td>"+esc(a.full_name)+"<br>"+esc(a.email)+"</td><td>"+esc(a.country)+"</td><td>"+esc(a.amount_band)+"</td><td>"+esc(a.interest)+"</td><td>"+esc(a.eligibility_status)+"</td></tr>").join("")||'<tr><td colspan="6">No applications</td></tr>';
+    document.getElementById("contributions").innerHTML=(data.contributions||[]).map(c=>"<tr><td><a target='_blank' rel='noopener' href='https://arbiscan.io/tx/"+encodeURIComponent(c.tx_hash)+"'>"+esc(c.tx_hash.slice(0,12))+"…</a></td><td>"+esc(c.participant_wallet.slice(0,10))+"…</td><td>"+esc(c.asset_symbol)+"</td><td>"+esc(c.amount_decimal)+"</td><td>"+esc(String(c.confirmations))+"</td><td>"+esc(c.status)+"</td></tr>").join("")||'<tr><td colspan="6">No verified contributions</td></tr>';
+  }
+  function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  document.getElementById("refresh-session").addEventListener("click",()=>load().catch(e=>message.textContent=e.message));
+  supabase.auth.onAuthStateChange(()=>load().catch(e=>message.textContent=e.message));
+  load().catch(e=>message.textContent=e.message);
+})();
+</script></body></html>
