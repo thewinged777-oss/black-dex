@@ -26,6 +26,9 @@ The public page is **applications only**. No contribution is accepted. The exist
 - `contracts/GenesisEscrow.sol`: draft escrow contract; not audited or deployable as-is.
 - `supabase/migrations/202612250001_genesis_round.sql`: private schema for a dedicated Supabase project.
 - `supabase/functions/submit-application/index.ts`: application intake function.
+- `supabase/functions/ingest-chain-contribution/index.ts`: signed chain-event ingestion and on-chain receipt verification.
+- `supabase/functions/genesis-admin-api/index.ts`: admin-metadata-gated dashboard read API.
+- `admin/index.html`: OTP sign-in and read-only operations dashboard shell.
 - `admin/index.html`: dashboard shell only; no private data is exposed.
 
 ## Escrow contract notes
@@ -40,6 +43,17 @@ The public page is **applications only**. No contribution is accepted. The exist
 
 ## Application service
 Deploy `submit-application` as a Supabase Edge Function in a dedicated Genesis project. Set `window.GENESIS_APPLICATION_ENDPOINT` on the page to the function URL after deployment. Store the service-role key only as a server-side Edge Function secret. Add rate limiting, bot protection, email verification, deletion/retention workflows and a privacy notice before public launch.
+
+## Edge Function secrets
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` (server-side only)
+- `ARBITRUM_RPC_URL`
+- `GENESIS_ESCROW_ADDRESS`
+- `GENESIS_ASSETS_JSON` (verified token address to symbol/decimals map)
+- `GENESIS_CHAIN_HOOK_SECRET`
+- `GENESIS_MIN_CONFIRMATIONS` (initially 20; confirm operational finality policy)
+
+The admin page additionally requires public `GENESIS_SUPABASE_URL`, `GENESIS_SUPABASE_ANON_KEY` and `GENESIS_ADMIN_API_URL` configuration. The Edge Function checks the server-managed `app_metadata.genesis_admin` claim.
 
 ## Chain event verification
 Do not accept transaction hashes submitted by the browser as proof. A separate indexer / verifier must:
