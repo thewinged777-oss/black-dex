@@ -3,6 +3,17 @@
 ## Current mode
 The public page is **applications only**. No contribution is accepted. The existing `/presale/` route remains the separate $BLACK token presale; this new route is `/genesis/`.
 
+## Provisioned Supabase project
+- Project: `black-dex-genesis`
+- Region: `eu-west-1` (EU West)
+- Project ref: `zselsdxesyyhaorwuxvh`
+- API URL: `https://zselsdxesyyhaorwuxvh.supabase.co`
+- Migration `black_dex_genesis_round` is applied; all seven Genesis tables are present with RLS enabled.
+- Edge Functions deployed: `genesis-submit-application` (JWT verification currently enabled) and `genesis-admin-api` (JWT verification enabled).
+- The public application page is not connected to the submit endpoint yet. Keep it disconnected until the privacy notice is finalized and abuse protection is added.
+- Add `genesis` to the project's Data API **Exposed schemas** before using the Edge Functions that call `.schema("genesis")`. Keep all table grants restricted to `service_role`; do not grant anonymous or authenticated table access.
+- Admin dashboard source is configured with the project's public publishable key and admin function URL. The admin user's server-managed `app_metadata.genesis_admin=true` claim still needs to be assigned.
+
 ## Confirmed commercial parameters
 - Instrument: proposed revenue-sharing agreement.
 - Minimum indicative contribution: EUR 5,000.
