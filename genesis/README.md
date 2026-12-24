@@ -15,7 +15,7 @@ The public page is **applications only**. No contribution is accepted. The exist
 1. Exact legal entity name, registration details and signatory.
 2. Eligible participant jurisdictions and onboarding / identity checks.
 3. Revenue pool definition (gross or net), deductions, participant share formula, allocation among contributors, duration, payment frequency, reporting/audit rights, loss treatment, termination and dispute process.
-4. Funding target, deadline, minimum successful close and conditions hash.
+4. Funding target (minimum successful close), hard cap, deadline and conditions hash.
 5. Refund triggers, refund deadline, gas/fees treatment and process for participants who do not claim.
 6. Independent oracle feed addresses and max staleness for ETH/USD, USDC/USD, USDT/USD and EUR/USD on Arbitrum.
 7. Verified escrow treasury and multisig owner addresses.
@@ -34,7 +34,7 @@ The public page is **applications only**. No contribution is accepted. The exist
 - Owner should be a Safe multisig, never an EOA.
 - Set eligibility only after off-chain checks and signed agreement completion.
 - Configure only verified Arbitrum Chainlink feeds and exact canonical token addresses.
-- The minimum is checked in EUR using USD asset feeds and a USD-per-EUR feed.
+- The minimum and cap are checked in EUR using USD asset feeds and a USD-per-EUR feed. Constructor EUR amounts use 18-decimal fixed-point units (for example, EUR 5,000 is 5000e18).
 - The current draft records contributions but does not calculate or distribute revenue share.
 - The current draft uses an explicit owner/multisig funding-condition approval flag and preserves refund claims while refund mode is active. Review all state transitions and refund logic carefully; do not deploy without tests and an independent audit.
 - Use exact token decimals and feed configuration. Confirm each feed's units, decimals, freshness and proxy address.
