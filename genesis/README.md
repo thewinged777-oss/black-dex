@@ -29,7 +29,6 @@ The public page is **applications only**. No contribution is accepted. The exist
 - `supabase/functions/ingest-chain-contribution/index.ts`: signed chain-event ingestion and on-chain receipt verification.
 - `supabase/functions/genesis-admin-api/index.ts`: admin-metadata-gated dashboard read API.
 - `admin/index.html`: OTP sign-in and read-only operations dashboard shell.
-- `admin/index.html`: dashboard shell only; no private data is exposed.
 
 ## Escrow contract notes
 - Owner should be a Safe multisig, never an EOA.
@@ -37,7 +36,7 @@ The public page is **applications only**. No contribution is accepted. The exist
 - Configure only verified Arbitrum Chainlink feeds and exact canonical token addresses.
 - The minimum is checked in EUR using USD asset feeds and a USD-per-EUR feed.
 - The current draft records contributions but does not calculate or distribute revenue share.
-- The current draft requires a security review and a revised funding-condition approval state before deployment. Review state transitions and refund logic carefully; do not deploy without tests and an independent audit.
+- The current draft uses an explicit owner/multisig funding-condition approval flag and preserves refund claims while refund mode is active. Review all state transitions and refund logic carefully; do not deploy without tests and an independent audit.
 - Use exact token decimals and feed configuration. Confirm each feed's units, decimals, freshness and proxy address.
 - Do not use this contract for USDC/USDT if feed coverage or depeg handling is inadequate.
 
@@ -65,7 +64,7 @@ Do not accept transaction hashes submitted by the browser as proof. A separate i
 6. Reconcile contract balances against indexed contributions.
 
 ## Admin dashboard
-The static dashboard is a shell only. Production admin actions must use Supabase Auth with server-side authorization via `app_metadata` or a dedicated admin table. Never trust user-editable metadata. All status changes must create an audit log. Never put service-role credentials in browser JavaScript.
+The dashboard reads through `genesis-admin-api`; it is not an operational funds-control console. Production admin actions must use Supabase Auth with server-side authorization via `app_metadata` or a dedicated admin table. Never trust user-editable metadata. All status changes must create an audit log. Never put service-role credentials in browser JavaScript.
 
 ## Deployment sequence
 1. Confirm legal/commercial terms and entity.
