@@ -24,6 +24,10 @@ create table if not exists genesis.round_config (
   updated_at timestamptz not null default now()
 );
 
+insert into genesis.round_config (slug, status, network, chain_id, min_contribution_eur)
+values ('black-dex-genesis', 'applications_only', 'arbitrum-one', 42161, 5000)
+on conflict (slug) do nothing;
+
 create table if not exists genesis.applications (
   id uuid primary key default gen_random_uuid(),
   reference text not null unique,
