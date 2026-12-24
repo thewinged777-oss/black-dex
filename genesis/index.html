@@ -47,6 +47,16 @@
         <div class="gx-line"><span>Instrument</span><b>Revenue-sharing agreement</b></div>
         <div class="gx-line"><span>Custody model</span><b>Escrow, conditional release</b></div>
         <div class="gx-panel-note">No funds are currently being accepted. Final target, closing date, revenue pool, distribution formula and legal documents must be approved and published before subscriptions open.</div>
+        <div class="gx-treasury">
+          <div class="gx-kicker">DESIGNATED TREASURY</div>
+          <code id="gx-treasury-address">0xf6Df05a617a14052207Ba13858eF930a4344fCD2</code>
+          <button class="btn ghost" type="button" id="gx-copy-treasury">Copy treasury address</button>
+          <p class="gx-small">Treasury wallet only. Contributions must first enter the verified Genesis escrow contract. This address is not a direct payment destination.</p>
+        </div>
+        <div class="gx-wallet">
+          <button class="btn ghost lg" type="button" id="gx-connect-wallet">Connect EVM wallet</button>
+          <p class="gx-small" id="gx-wallet-status" role="status" aria-live="polite">Connect MetaMask or Rabby to verify your Arbitrum One wallet. Payments are not enabled.</p>
+        </div>
       </aside>
     </section>
 
@@ -162,6 +172,60 @@
       const button = document.getElementById("gx-submit");
       // Configure only after a dedicated Genesis Supabase project and Edge Function are provisioned.
       const endpoint = window.GENESIS_APPLICATION_ENDPOINT || "";
+      const connectWalletButton = document.getElementById("gx-connect-wallet");
+      const walletStatus = document.getElementById("gx-wallet-status");
+      const treasuryAddress = "0xf6Df05a617a14052207Ba13858eF930a4344fCD2";
+      const copyTreasuryButton = document.getElementById("gx-copy-treasury");
+
+      if (copyTreasuryButton) {
+        copyTreasuryButton.addEventListener("click", async function () {
+          try {
+            await navigator.clipboard.writeText(treasuryAddress);
+            copyTreasuryButton.textContent = "Address copied";
+          } catch (_) {
+            walletStatus.textContent = "Copy unavailable. Select the treasury address manually.";
+          }
+        });
+      }
+
+      if (connectWalletButton) {
+        connectWalletButton.addEventListener("click", async function () {
+          if (!window.ethereum || typeof window.ethereum.request !== "function") {
+            walletStatus.textContent = "No injected EVM wallet found. Open this page in MetaMask or Rabby.";
+            return;
+          }
+          connectWalletButton.disabled = true;
+          try {
+            const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+            if (!accounts || !accounts.length) throw new Error("No wallet account was returned.");
+            const chainId = await window.ethereum.request({ method: "eth_chainId" });
+            if (chainId !== "0xa4b1") {
+              try {
+                await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0xa4b1" }] });
+              } catch (switchError) {
+                if (switchError && switchError.code === 4902) {
+                  await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{
+                    chainId: "0xa4b1",
+                    chainName: "Arbitrum One",
+                    nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+                    rpcUrls: ["https://arb1.arbitrum.io/rpc"],
+                    blockExplorerUrls: ["https://arbiscan.io"]
+                  }] });
+                } else {
+                  throw switchError;
+                }
+              }
+            }
+            const shortAddress = accounts[0].slice(0, 6) + "…" + accounts[0].slice(-4);
+            walletStatus.textContent = "Connected: " + shortAddress + " · Arbitrum One. Contributions remain disabled until the escrow contract and final documents are published.";
+            connectWalletButton.textContent = "Wallet connected";
+          } catch (error) {
+            walletStatus.textContent = error && error.message ? error.message : "Wallet connection was not completed.";
+          } finally {
+            connectWalletButton.disabled = false;
+          }
+        });
+      }
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
         if (!form.reportValidity()) return;
