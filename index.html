@@ -194,6 +194,23 @@
         <article class="card"><div class="ico">R</div><h3>Rewards</h3><p>Referral, points and leaderboard rails from the builder stack.</p></article>
       </div>
     </section>
+    <section class="wrap sec" id="evm-wallet">
+      <div class="card" style="border-color:rgba(212,175,55,.35);background:linear-gradient(135deg,#111722,#0b0f16)">
+        <div class="kicker">Official wallet · EVM</div>
+        <h2>Black DEX EVM Wallet</h2>
+        <p class="sub">Official EVM-compatible wallet address:</p>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0">
+          <code id="black-evm-address" style="display:block;overflow-wrap:anywhere;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#07090f;color:var(--gold2);font:600 14px 'IBM Plex Mono',monospace;flex:1;min-width:240px">0x54ef679d61830f787F7084B1062D6ECf7e6c3979</code>
+          <button class="btn gold" id="copy-black-evm" type="button">Copy Address</button>
+        </div>
+        <h3 style="margin:22px 0 10px">EVM-compatible networks</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="tag">Ethereum</span><span class="tag">Arbitrum One</span><span class="tag">Optimism</span><span class="tag">Base</span><span class="tag">BNB Smart Chain</span><span class="tag">Polygon PoS</span><span class="tag">Avalanche C-Chain</span><span class="tag">Gnosis</span><span class="tag">zkSync Era</span><span class="tag">Linea</span><span class="tag">Scroll</span>
+        </div>
+        <p class="note" style="margin-top:16px">This is one EVM-format address. The networks above are EVM-compatible; this does not by itself confirm that every asset or network is enabled for deposits. Always verify the intended network and asset with Black DEX before sending funds. Never send assets over a different network based only on the address format.</p>
+        <p id="black-evm-copy-status" class="note" role="status" aria-live="polite"></p>
+      </div>
+    </section>
     <section class="wrap sec" id="news">
       <h2>News</h2>
       <p class="sub">Venue notes instead of an X feed. Two desks shipped: card onramp and Morpho Earn.</p>
@@ -274,6 +291,23 @@
       </div>
     </div></section>
   </main>
+  <script>
+    (function(){
+      var button=document.getElementById("copy-black-evm");
+      var addressNode=document.getElementById("black-evm-address");
+      var status=document.getElementById("black-evm-copy-status");
+      if(!button||!addressNode||!status)return;
+      button.addEventListener("click",function(){
+        var address=addressNode.textContent.trim();
+        function done(){status.textContent="Address copied.";button.textContent="Copied";}
+        if(navigator.clipboard&&window.isSecureContext){
+          navigator.clipboard.writeText(address).then(done).catch(function(){window.prompt("Copy the Black DEX EVM address:",address);});
+        }else{
+          window.prompt("Copy the Black DEX EVM address:",address);
+        }
+      });
+    })();
+  </script>
   <footer><div class="wrap">
     <div class="fgrid">
       <div class="brand" style="margin-bottom:12px"><img src="https://black-dex.online/logo-secondary.webp" alt=""> BLACK DEX</div>
