@@ -1325,3 +1325,164 @@
   .presale-page .bp-benefit-results { grid-template-columns:1fr; }
   .presale-page .bp-benefit-results .bp-benefit-total { grid-column:auto; }
 }
+
+
+/* Black Gold visual system — remove remaining navy/blue surfaces on the presale page */
+.presale-page {
+  --bp-panel:#100e0a;
+  --bp-line:rgba(215,180,90,.25);
+  --bp-muted:#a99d84;
+}
+.presale-page .bp-payment-readiness,
+.presale-page .bp-payment-facts > div,
+.presale-page .bp-exchange-proof,
+.presale-page .bp-exchange-links a,
+.presale-page .bp-vault,
+.presale-page .bp-utility .card,
+.presale-page .bp-table thead,
+.presale-page .bp-table tbody tr,
+.presale-page .bp-submit-guide button,
+.presale-page .bp-countdown,
+.presale-page .bp-terms,
+.presale-page .bp-calculator {
+  background-color:#100e0a;
+  background-image:linear-gradient(145deg,#19140b 0%,#0b0a08 72%);
+  border-color:rgba(215,180,90,.28);
+}
+.presale-page .ico,
+.presale-page .bp-alloc-list .bp-alloc,
+.presale-page .bp-table th {
+  background:#211a0d;
+  color:#f0d78c;
+}
+.presale-page .bp-table td {
+  background:#100e0a;
+  border-color:rgba(215,180,90,.15);
+}
+.presale-page .bp-donut {
+  background:conic-gradient(#f0d78c 0 25%,#d7b45a 25% 40%,#a98a43 40% 52%,#c6a85b 52% 60%,#8d7137 60% 75%,#e0c47b 75% 90%,#b77b42 90% 95%,#c9a95c 95% 100%);
+}
+.presale-page .bp-alloc > div span i,
+.presale-page .bp-bar i {
+  background:#d7b45a !important;
+}
+.presale-page .bp-proceeds > div > i {
+  background:#342817;
+}
+.presale-page .bp-vault-mark {
+  background:linear-gradient(145deg,#211a0d,#090806);
+  color:#f0d78c;
+}
+
+/* Black DEX card concept render */
+.presale-page .bp-card-showcase {
+  display:grid;
+  gap:12px;
+  align-content:center;
+  min-width:0;
+}
+.presale-page .bp-card-front {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:230px;
+  padding:22px;
+  border:1px solid #d8b65e;
+  border-radius:15px;
+  color:#f5e5b3;
+  background:
+    radial-gradient(ellipse at 75% 52%,rgba(215,180,90,.22),transparent 40%),
+    linear-gradient(135deg,#242016 0%,#090909 52%,#17120a 100%);
+  box-shadow:0 18px 42px rgba(0,0,0,.55),inset 0 0 0 2px rgba(215,180,90,.12);
+  transform:perspective(900px) rotateY(-5deg) rotateX(2deg);
+}
+.presale-page .bp-card-front:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:230px;height:230px;
+  right:-65px;bottom:-105px;
+  border:1px solid rgba(215,180,90,.38);
+  border-radius:50%;
+  box-shadow:0 0 0 15px rgba(215,180,90,.035),0 0 0 32px rgba(215,180,90,.025);
+}
+.presale-page .bp-card-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#f5e5b3;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.13em;
+}
+.presale-page .bp-card-brand small {
+  display:block;
+  margin-top:3px;
+  color:#bda66b;
+  font-size:7px;
+  letter-spacing:.16em;
+}
+.presale-page .bp-card-crest {
+  display:grid;place-items:center;
+  width:37px;height:42px;
+  border:1px solid #d7b45a;
+  border-radius:9px 9px 13px 13px;
+  color:#f6e2a4;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:23px;
+  box-shadow:inset 0 0 12px rgba(215,180,90,.18);
+}
+.presale-page .bp-card-chip {
+  width:39px;height:30px;
+  margin-top:24px;
+  border:1px solid #e1c77f;
+  border-radius:6px;
+  background:linear-gradient(135deg,#f3dfa0,#9e7930);
+  box-shadow:inset 0 0 0 2px rgba(60,40,8,.35);
+}
+.presale-page .bp-card-bull {
+  position:absolute;
+  right:32px;top:66px;
+  color:rgba(226,194,113,.75);
+  font-size:86px;
+  line-height:1;
+  text-shadow:0 0 24px rgba(215,180,90,.25);
+}
+.presale-page .bp-card-number {
+  margin-top:22px;
+  color:#e7d39d;
+  font:600 13px "IBM Plex Mono",monospace;
+  letter-spacing:.12em;
+}
+.presale-page .bp-card-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-top:17px;
+  color:#f6e2a4;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+.presale-page .bp-card-bottom b {
+  color:#b99a50;
+  font-size:9px;
+}
+.presale-page .bp-card-contactless {
+  position:absolute;
+  right:20px;bottom:48px;
+  color:#e4c879;
+  font-size:22px;
+  transform:rotate(90deg);
+}
+.presale-page .bp-card-caption {
+  color:#cbb77f;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.17em;
+  text-align:center;
+}
+@media(max-width:620px) {
+  .presale-page .bp-card-front { min-height:210px;padding:18px; }
+  .presale-page .bp-card-bull { right:22px;top:68px;font-size:70px; }
+}
