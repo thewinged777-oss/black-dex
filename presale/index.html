@@ -201,6 +201,66 @@
       </div>
     </section>
 
+    <section class="wrap sec bp-section" id="black-gold-offer">
+      <div class="bp-section-head">
+        <div><div class="kicker">05 / Black Gold welcome programme</div><h2>More value from<br><span>your first year.</span></h2></div>
+        <div class="bp-not-open"><i></i> PROMOTIONAL PROGRAMME · TERMS APPLY</div>
+      </div>
+      <div class="bp-offer-grid">
+        <article class="bp-offer-card bp-offer-featured">
+          <div class="bp-offer-tag">NEW USER WELCOME OFFER</div>
+          <div class="bp-offer-value">15% <small>APR</small></div>
+          <h3>Earn on eligible investments</h3>
+          <p>New Black DEX users may access a promotional investment opportunity targeting 15% APR, subject to product availability, eligibility, risk limits and final programme terms.</p>
+          <span class="bp-offer-foot">Illustrative target rate — not guaranteed. Returns may vary and invested capital may be at risk.</span>
+        </article>
+        <article class="bp-offer-card">
+          <div class="bp-offer-tag">FIRST 12 MONTHS</div>
+          <div class="bp-offer-value">0% <small>BLACK DEX CARD COMMISSION</small></div>
+          <h3>Keep more of every payment</h3>
+          <p>Eligible new users receive zero Black DEX card commissions for their first 12 months after activation. Third-party issuer, network, FX, ATM, cash-advance or other pass-through charges may still apply if specified in the card terms.</p>
+          <span class="bp-offer-foot">Applies to Black DEX commissions covered by the final card fee schedule.</span>
+        </article>
+        <article class="bp-offer-card">
+          <div class="bp-offer-tag">BLACK HOLDER BENEFIT</div>
+          <div class="bp-offer-value">2% <small>CASHBACK</small></div>
+          <h3>Rewards for $BLACK holders</h3>
+          <p>Eligible $BLACK holders may receive 2% cashback on qualifying card purchases. Cashback is intended to be funded by the programme, not deducted from the purchase amount or charged back to the cardholder.</p>
+          <span class="bp-offer-foot">Subject to holder verification, qualifying spend, caps and final reward rules. Not active until announced.</span>
+        </article>
+      </div>
+      <div class="bp-calculator bp-benefit-calculator" aria-labelledby="bp-benefit-calc-title">
+        <div class="bp-card-head"><b>BLACK GOLD BENEFIT CALCULATOR</b><span>ILLUSTRATIVE ESTIMATE</span></div>
+        <h3 id="bp-benefit-calc-title">Calculate your potential benefits</h3>
+        <p>Estimate simple interest at the promotional APR, first-year Black DEX card commission savings and 2% holder cashback. Calculations assume the entered amount remains invested for the selected period and all card purchases qualify.</p>
+        <div class="bp-benefit-input-grid">
+          <div>
+            <label for="bp-investment">Investment amount (USD)</label>
+            <div class="bp-input"><span>$</span><input id="bp-investment" type="number" min="0" step="100" value="10000" inputmode="decimal"></div>
+          </div>
+          <div>
+            <label for="bp-duration">Investment period</label>
+            <select id="bp-duration"><option value="3">3 months</option><option value="6">6 months</option><option value="9">9 months</option><option value="12" selected>12 months</option></select>
+          </div>
+          <div>
+            <label for="bp-card-spend">Estimated card spend (USD)</label>
+            <div class="bp-input"><span>$</span><input id="bp-card-spend" type="number" min="0" step="100" value="2000" inputmode="decimal"></div>
+          </div>
+          <div>
+            <label for="bp-standard-fee">Standard Black DEX card commission (%)</label>
+            <div class="bp-input"><input id="bp-standard-fee" type="number" min="0" max="100" step="0.1" value="1.5" inputmode="decimal"><span>%</span></div>
+          </div>
+        </div>
+        <div class="bp-benefit-results">
+          <div><span>Estimated investment return · 15% APR</span><b id="bp-apr-result">$1,500.00</b></div>
+          <div><span>First-year card commission saved</span><b id="bp-fee-saved">$30.00</b></div>
+          <div><span>Potential $BLACK holder cashback · 2%</span><b id="bp-cashback">$40.00</b></div>
+          <div class="bp-benefit-total"><span>Combined estimated benefit</span><b id="bp-total-benefit">$1,570.00</b></div>
+        </div>
+        <p class="bp-calculator-note" id="bp-benefit-note">Illustrative only. 15% APR is not guaranteed. Card fee savings and cashback depend on eligible transactions and final programme terms. Cashback is not deducted from the user's purchase.</p>
+      </div>
+    </section>
+
     <section class="wrap sec bp-section" id="tokenomics">
       <div class="bp-section-head">
         <div><div class="kicker">04 / Fixed supply</div><h2>Tokenomics built<br><span>for long-term alignment.</span></h2></div>
@@ -400,6 +460,37 @@
           }
         });
       }
+
+      // Black Gold promotional calculator — simple, non-compounding estimate.
+      var investmentInput = document.getElementById("bp-investment");
+      var durationInput = document.getElementById("bp-duration");
+      var cardSpendInput = document.getElementById("bp-card-spend");
+      var standardFeeInput = document.getElementById("bp-standard-fee");
+      var aprResult = document.getElementById("bp-apr-result");
+      var feeSavedResult = document.getElementById("bp-fee-saved");
+      var cashbackResult = document.getElementById("bp-cashback");
+      var totalBenefitResult = document.getElementById("bp-total-benefit");
+      var benefitNote = document.getElementById("bp-benefit-note");
+      var money = function (n) { return n.toLocaleString("en-US", { style: "currency", currency: "USD" }); };
+      function updateBenefits() {
+        var investment = Math.max(0, Number(investmentInput.value) || 0);
+        var months = Number(durationInput.value) || 0;
+        var spend = Math.max(0, Number(cardSpendInput.value) || 0);
+        var feeRate = Math.min(100, Math.max(0, Number(standardFeeInput.value) || 0)) / 100;
+        var aprReturn = investment * 0.15 * months / 12;
+        var commissionSaved = spend * feeRate;
+        var cashback = spend * 0.02;
+        aprResult.textContent = money(aprReturn);
+        feeSavedResult.textContent = money(commissionSaved);
+        cashbackResult.textContent = money(cashback);
+        totalBenefitResult.textContent = money(aprReturn + commissionSaved + cashback);
+        benefitNote.textContent = "Estimate assumes simple, non-compounding 15% APR for " + months + " months and that all entered card spend qualifies. Card savings compare the entered standard commission with 0% Black DEX commission. Cashback is a separate programme reward, not a deduction from the purchase. Rates, caps, eligibility and product availability require final terms; investment returns are not guaranteed and capital may be at risk.";
+      }
+      [investmentInput, durationInput, cardSpendInput, standardFeeInput].forEach(function (el) {
+        el.addEventListener("input", updateBenefits);
+        el.addEventListener("change", updateBenefits);
+      });
+      updateBenefits();
 
       var input = document.getElementById("bp-amount");
       var tier = document.getElementById("bp-tier");
